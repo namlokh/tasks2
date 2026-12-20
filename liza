@@ -1,0 +1,246 @@
+import java.util.Scanner;
+
+public class Main {
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        task1();
+        task2();
+        task3();
+        task4();
+        task5();
+        task6();
+        task7();
+        task8();
+        task9();
+        task10();
+        task11();
+        task12();
+    }
+
+    /*Задание 1
+Выведите на экран надпись «Fall seven times and stand
+up eight» на разных строках. Пример вывода:
+Fall seven times
+and
+stand up eight*/
+    static void task1() {
+        System.out.println("\nЗадание 1");
+        System.out.println("Fall seven times");
+        System.out.println("and");
+        System.out.println("stand up eight");
+    }
+
+    /*Задание 2
+Пользователь вводит с клавиатуры два числа. Необходимо найти сумму чисел, разницу чисел, произведение
+числе. Результат вычислений вывести на экран.*/
+    static void task2() {
+        System.out.println("\nЗадание 2");
+        System.out.print("Введите два числа: ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        System.out.println("Сумма: " + (a + b));
+        System.out.println("Разница: " + (a - b));
+        System.out.println("Произведение: " + (a * b));
+    }
+
+    /*Задание 3
+    Пользователь с клавиатуры вводит четырёхзначное
+    число. Необходимо перевернуть число и отобразить
+    результат. Например, если введено 4512, результат 2154.*/
+    static void task3() {
+        System.out.println("\nЗадание 3");
+        System.out.print("Введите четырёхзначное число: ");
+        int n = sc.nextInt();
+        int d1 = n / 1000;
+        int d2 = (n / 100) % 10;
+        int d3 = (n / 10) % 10;
+        int d4 = n % 10;
+        System.out.println("Результат: " + (d4 * 1000 + d3 * 100 + d2 * 10 + d1));
+    }
+
+    /*Задание 4
+Пользователь с клавиатуры вводит количество часов.
+Если полученное значение находится в диапазоне от 0 до
+6 нужно вывести надпись «Good Night», если в диапазоне
+от 6 до 13 «Good Morning», если в диапазоне от 13 до 17 «Good Day», если в диапазоне от 17 до 0 «Good Evening».
+Верхняя граница диапазона не включается. Например,
+число 6 относится к 6 до 13.*/
+    static void task4() {
+        System.out.println("\nЗадание 4");
+        System.out.print("Введите количество часов (0-24): ");
+        int h = sc.nextInt();
+        if (h >= 0 && h < 6) System.out.println("Good Night");
+        else if (h >= 6 && h < 13) System.out.println("Good Morning");
+        else if (h >= 13 && h < 17) System.out.println("Good Day");
+        else if (h >= 17 && h < 24) System.out.println("Good Evening");
+        else System.out.println("Ошибка: часы должны быть от 0 до 23");
+    }
+
+    /*Задание 5
+Пользователь вводит с клавиатуры целое шестизначное число. Написать программу, которая определяет, является ли введенное число — счастливым (Счастливым
+считается шестизначное число, у которого сумма первых
+3 цифр равна сумме вторых трех цифр).
+Например, 123321 — счастливое число, так как 1+2+3 =
+3+2+1.
+С другой стороны 378423 — несчастливое число, так
+как 3+7+8 != 4+2+3.
+Если пользователь ввел не шестизначное число требуется вывести сообщение об ошибке.*/
+    static void task5() {
+        System.out.println("\nЗадание 5");
+        System.out.print("Введите шестизначное число: ");
+        int n = sc.nextInt();
+        if (n < 100000 || n > 999999) {
+            System.out.println("Ошибка: нужно шестизначное число");
+            return;
+        }
+        int left = n / 100000 + (n / 10000) % 10 + (n / 1000) % 10;
+        int right = (n / 100) % 10 + (n / 10) % 10 + n % 10;
+        System.out.println(left == right ? "Счастливое число" : "Несчастливое число");
+    }
+
+    /*Задание 6
+Пользователь вводит с клавиатуры число в диапазоне
+от 1 до 100. Если число кратно 3 (делится на 3 без остатка)
+нужно вывести слово «Fizz». Если число кратно 5 нужно
+вывести слово «Buzz». Если число кратно 3 и 5 нужно
+вывести «Fizz Buzz». Если число не кратно не 3 и 5 нужно
+вывести само число.
+Если пользователь ввел значение не в диапазоне от 1
+до 100 требуется вывести сообщение об ошибке.*/
+    static void task6() {
+        System.out.println("\nЗадание 6");
+        System.out.print("Введите число от 1 до 100: ");
+        int n = sc.nextInt();
+        if (n < 1 || n > 100) {
+            System.out.println("Ошибка: число должно быть от 1 до 100");
+            return;
+        }
+        if (n % 3 == 0 && n % 5 == 0) System.out.println("Fizz Buzz");
+        else if (n % 3 == 0) System.out.println("Fizz");
+        else if (n % 5 == 0) System.out.println("Buzz");
+        else System.out.println(n);
+    }
+
+    /*Задание 7
+Пользователь вводит с клавиатуры число. Требуется
+посчитать факториал числа. Например, если введено 3,
+факториал числа 1*2*3 = 6.
+Формула для расчета факториала: n! = 1*2*3…*n, где
+n — число для расчета факториала.*/
+    static void task7() {
+        System.out.println("\nЗадание 7");
+        System.out.print("Введите число: ");
+        int n = sc.nextInt();
+        long fact = 1;
+        for (int i = 1; i <= n; i++) fact *= i;
+        System.out.println("Факториал " + n + " = " + fact);
+    }
+
+    /*Задание 8
+Показать на экран все простые числа в диапазоне,
+указанном пользователем. Число называется простым,
+если оно делится без остатка только на себя и на единицу.
+Например, три — это простое число, а четыре нет. */
+    static void task8() {
+        System.out.println("\nЗадание 8");
+        System.out.print("Введите начало и конец диапазона: ");
+        int start = sc.nextInt();
+        int end = sc.nextInt();
+        System.out.print("Простые числа: ");
+        for (int n = start; n <= end; n++) {
+            if (isPrime(n)) System.out.print(n + " ");
+        }
+        System.out.println();
+    }
+
+    static boolean isPrime(int n) {
+        if (n < 2) return false;
+        for (int i = 2; i * i <= n; i++) {
+            if (n % i == 0) return false;
+        }
+        return true;
+    }
+
+    /*Задание 9
+Пользователь с клавиатуры вводит элементы одномерного массива. Необходимо найти сумму элементов
+массива, среднеарифметическое, отобразить на экран все
+элементы массива.*/
+    static void task9() {
+        System.out.println("\nЗадание 9");
+        System.out.print("Введите количество элементов: ");
+        int n = sc.nextInt();
+        int[] a = new int[n];
+        int sum = 0;
+        System.out.print("Введите элементы: ");
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+            sum += a[i];
+        }
+        System.out.print("Массив: ");
+        for (int x : a) System.out.print(x + " ");
+        System.out.println("\nСумма: " + sum);
+        System.out.printf("Среднее: %.2f%n", (double) sum / n);
+    }
+
+    /*Задание 10
+Пользователь с клавиатуры вводит элементы одномерного массива и некоторое число. Необходимо посчитать
+сколько раз данное число присутствует в массиве.*/
+    static void task10() {
+        System.out.println("\nЗадание 10");
+        System.out.print("Введите количество элементов: ");
+        int n = sc.nextInt();
+        int[] a = new int[n];
+        System.out.print("Введите элементы: ");
+        for (int i = 0; i < n; i++) a[i] = sc.nextInt();
+        System.out.print("Введите число для поиска: ");
+        int target = sc.nextInt();
+        int count = 0;
+        for (int x : a) if (x == target) count++;
+        System.out.println("Число " + target + " встречается " + count + " раз");
+    }
+
+    /*Задание 11
+Напишите метод, который возвращает сумму чисел
+в указанном диапазоне. Границы диапазона передаются
+в качестве параметров.*/
+    static void task11() {
+        System.out.println("\nЗадание 11");
+        System.out.print("Введите начало и конец диапазона: ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        System.out.println("Сумма: " + sumRange(a, b));
+    }
+
+    static int sumRange(int start, int end) {
+        int sum = 0;
+        for (int i = start; i <= end; i++) sum += i;
+        return sum;
+    }
+
+    /*Задание 12
+     Напишите метод, высчитывающий факториал каждого элемента массива. Метод возвращает новый массив,
+     содержащий полученные факториалы.*/
+    static void task12() {
+        System.out.println("\nЗадание 12");
+        System.out.print("Введите количество элементов: ");
+        int n = sc.nextInt();
+        int[] a = new int[n];
+        System.out.print("Введите элементы: ");
+        for (int i = 0; i < n; i++) a[i] = sc.nextInt();
+        long[] res = factorials(a);
+        System.out.print("Факториалы: ");
+        for (long x : res) System.out.print(x + " ");
+        System.out.println();
+    }
+
+    static long[] factorials(int[] a) {
+        long[] result = new long[a.length];
+        for (int i = 0; i < a.length; i++) {
+            long fact = 1;
+            for (int j = 1; j <= a[i]; j++) fact *= j;
+            result[i] = fact;
+        }
+        return result;
+    }
+}
