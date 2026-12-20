@@ -116,9 +116,12 @@ stand up eight*/
             System.out.println("Ошибка: число должно быть от 1 до 100");
             return;
         }
-        if (n % 3 == 0 && n % 5 == 0) System.out.println("Fizz Buzz");
-        else if (n % 3 == 0) System.out.println("Fizz");
-        else if (n % 5 == 0) System.out.println("Buzz");
+        if (n % 3 == 0 && n % 5 == 0) 
+        System.out.println("Fizz Buzz");
+        else if (n % 3 == 0) 
+        System.out.println("Fizz");
+        else if (n % 5 == 0) 
+        System.out.println("Buzz");
         else System.out.println(n);
     }
 
@@ -133,7 +136,8 @@ n — число для расчета факториала.*/
         System.out.print("Введите число: ");
         int n = sc.nextInt();
         long fact = 1;
-        for (int i = 1; i <= n; i++) fact *= i;
+        for (int i = 1; i <= n; i++) 
+        fact *= i;
         System.out.println("Факториал " + n + " = " + fact);
     }
 
@@ -149,15 +153,18 @@ n — число для расчета факториала.*/
         int end = sc.nextInt();
         System.out.print("Простые числа: ");
         for (int n = start; n <= end; n++) {
-            if (isPrime(n)) System.out.print(n + " ");
+            if (isPrime(n)) 
+            System.out.print(n + " ");
         }
         System.out.println();
     }
 
     static boolean isPrime(int n) {
-        if (n < 2) return false;
+        if (n < 2) 
+        return false;
         for (int i = 2; i * i <= n; i++) {
-            if (n % i == 0) return false;
+            if (n % i == 0) 
+            return false;
         }
         return true;
     }
@@ -178,7 +185,8 @@ n — число для расчета факториала.*/
             sum += a[i];
         }
         System.out.print("Массив: ");
-        for (int x : a) System.out.print(x + " ");
+        for (int x : a) 
+        System.out.print(x + " ");
         System.out.println("\nСумма: " + sum);
         System.out.printf("Среднее: %.2f%n", (double) sum / n);
     }
@@ -192,11 +200,14 @@ n — число для расчета факториала.*/
         int n = sc.nextInt();
         int[] a = new int[n];
         System.out.print("Введите элементы: ");
-        for (int i = 0; i < n; i++) a[i] = sc.nextInt();
+        for (int i = 0; i < n; i++) 
+        a[i] = sc.nextInt();
         System.out.print("Введите число для поиска: ");
         int target = sc.nextInt();
         int count = 0;
-        for (int x : a) if (x == target) count++;
+        for (int x : a) 
+        if (x == target) 
+        count++;
         System.out.println("Число " + target + " встречается " + count + " раз");
     }
 
@@ -214,7 +225,8 @@ n — число для расчета факториала.*/
 
     static int sumRange(int start, int end) {
         int sum = 0;
-        for (int i = start; i <= end; i++) sum += i;
+        for (int i = start; i <= end; i++) 
+        sum += i;
         return sum;
     }
 
@@ -227,10 +239,12 @@ n — число для расчета факториала.*/
         int n = sc.nextInt();
         int[] a = new int[n];
         System.out.print("Введите элементы: ");
-        for (int i = 0; i < n; i++) a[i] = sc.nextInt();
+        for (int i = 0; i < n; i++) 
+        a[i] = sc.nextInt();
         long[] res = factorials(a);
         System.out.print("Факториалы: ");
-        for (long x : res) System.out.print(x + " ");
+        for (long x : res) 
+        System.out.print(x + " ");
         System.out.println();
     }
 
